@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical Deep Learning with PyTorch - Book Showcase</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'title': ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+                        'mono': ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Define the theme colors using CSS variables */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --secondary-bg: #f9fafb;
+            --border-color: #000000;
+        }
+
+        /* Dark theme (Default) */
+        [data-theme="dark"] {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --secondary-bg: #111111; /* Dark gray background for content boxes */
+            --border-color: #ffffff;
+        }
+
+        body {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Courier New', monospace;
+            text-transform: uppercase;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s ease, color 0.5s ease; 
+            opacity: 1; 
+        }
+
+        /* General element styling */
+        .text-default {
+            color: var(--text-color);
+        }
+        .border-default {
+            border-color: var(--border-color);
+        }
+        .section-heading {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        /* Content box container (Book Details, TOC) */
+        .content-box {
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            background-color: var(--secondary-bg);
+            color: var(--text-color); 
+        }
+        
+        /* --- TOC LINK STYLING WITH LINE EFFECT --- */
+        .content-box a {
+            position: relative; /* Context for the pseudo-element */
+            display: inline-block; 
+            text-decoration: none; /* Remove default underline */
+            color: var(--text-color); /* Ensure link color adheres to theme */
+        }
+        
+        .content-box a:after {
+            content: '';
+            position: absolute;
+            width: 0; /* Initially hidden */
+            height: 2px;
+            display: block;
+            margin-top: -2px; /* Pull line slightly under text baseline */
+            left: 0;
+            background: var(--text-color); /* Line color */
+            transition: width 0.3s ease-in-out; /* Smooth transition */
+            opacity: 0.8;
+        }
+
+        .content-box a:hover:after {
+            width: 100%; /* Expand line on hover */
+        }
+        /* Remove hover opacity to use the line effect as primary feedback */
+        .content-box a:hover {
+            opacity: 1; 
+        }
+        /* Reapply the simple opacity change for the main nav links outside the TOC */
+        nav a {
+            text-decoration: underline;
+        }
+        
+        /* --- BOOK COVER HOVER STYLES (Simple Fade) --- */
+        .cover-container {
+            position: relative;
+            cursor: pointer;
+            border: 4px solid var(--border-color); 
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            padding-bottom: 133.33%; 
+            height: 0;
+            overflow: hidden; 
+        }
+        
+        .front-face, .back-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .front-face {
+            z-index: 1;
+            object-fit: cover;
+            transition: opacity 0.5s ease;
+        }
+
+        .back-face {
+            /* This is the overlay */
+            background-color: rgba(0, 0, 0, 0.95); 
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem;
+            font-family: var(--font-mono); 
+            text-transform: uppercase;
+            line-height: 1.4;
+            z-index: 2; 
+            opacity: 0; 
+            transition: opacity 0.5s ease;
+        }
+
+        /* On hover, hide the image and show the overlay */
+        .cover-container:hover .back-face {
+            opacity: 1;
+        }
+        .cover-container:hover .front-face {
+            opacity: 0;
+        }
+    </style>
+</head>
+<!-- Set default theme to dark as requested -->
+<body data-theme="dark" class="min-h-screen p-6 sm:p-12 md:p-16">
+
+    <!-- Main Content Container (Centered and Max Width) -->
+    <div class="max-w-7xl mx-auto space-y-16 sm:space-y-24">
+
+        <!-- GLOBAL HEADER / TITLE -->
+        <header class="text-center py-8">
+            <h1 class="font-title text-5xl sm:text-7xl md:text-8xl font-extrabold mb-10 tracking-widest leading-none text-default">
+                PRACTICAL DEEP
+                <br class="sm:hidden"> 
+                LEARNING W/ PYTORCH
+            </h1>
+            <!-- Intro text now appears instantly -->
+            <p class="text-base sm:text-lg leading-relaxed max-w-3xl mx-auto border-default border-t-2 border-b-2 py-5 px-2 text-default">
+                MASTER THE ART OF NEURAL NETWORKS AND TENSORS. THIS GUIDE FOCUSES ON HANDS-ON IMPLEMENTATION OF MODERN DEEP LEARNING ARCHITECTURES USING THE ELEGANT AND POWERFUL PYTORCH FRAMEWORK.
+            </p>
+        </header>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-wrap justify-center items-center space-x-4 sm:space-x-10 text-xl font-bold">
+            <a href="#details" class="p-3 hover:opacity-70 underline underline-offset-4 transition duration-300 text-default">
+                DETAILS
+            </a>
+            <a href="#toc" class="p-3 hover:opacity-70 underline underline-offset-4 transition duration-300 text-default">
+                TOC
+            </a>
+            <!-- THEME TOGGLE BUTTON -->
+            <button id="themeToggleBtn" onclick="toggleTheme()" class="p-3 text-sm font-bold border-2 border-default hover:bg-opacity-80 transition duration-300 text-default border-default">
+                LIGHT / DARK
+            </button>
+        </nav>
+
+        <!-- Horizontal Rule Separator -->
+        <hr class="my-10 border-t-2 border-default">
+
+        <!-- MAIN TWO-COLUMN LAYOUT -->
+        <div class="flex flex-col sm:flex-row gap-16 sm:gap-24">
+            
+            <!-- LEFT COLUMN: BOOK COVER (Simple Hover Fade Effect) -->
+            <div class="w-full sm:w-1/3">
+                
+                <div class="cover-container">
+                    
+                    <!-- Front Face (Image) -->
+                    <img 
+                        src="pyroch.png"
+                        alt="Practical Deep Learning with PyTorch Cover"
+                        class="front-face"
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x800/FFFFFF/000000?text=LOAD+ERROR'"
+                    />
+
+                    <!-- Back Face (Overlay Content - Fades in on hover) -->
+                    <div class="back-face">
+                        <p class="font-title text-xl mb-4">PYTORCH HANDBOOK</p>
+                        <p class="text-xs">TENSOR & GRADIENT FLOW</p>
+                        <p class="text-xs">BUILD, TRAIN, DEPLOY MODELS</p>
+                        <p class="text-xs mt-4">VIEW DETAILS &rarr;</p>
+                    </div>
+
+                </div>
+                
+                <p class="mt-6 text-center text-xs text-default">
+                    WRITTEN BY MEDHAT ULLAH
+                </p>
+            </div>
+
+            <!-- RIGHT COLUMN: BOOK CONTENT -->
+            <div class="w-full sm:w-2/3 space-y-16">
+                
+                <!-- Book Summary & Details -->
+                <section id="details" class="p-2 sm:p-0">
+                    <h2 class="text-3xl sm:text-4xl font-title font-extrabold tracking-widest text-default section-heading">BOOK DETAILS</h2>
+                    <div class="content-box space-y-4 text-base">
+                        <p>
+                            THIS PRACTICAL GUIDE DECONSTRUCTS THE DEEP LEARNING WORKFLOW, FROM INITIAL DATA PREPARATION TO FINAL MODEL DEPLOYMENT. IT STRESSES THE DIRECT APPLICATION OF CONCEPTS USING THE ELEGANT AND POWERFUL PYTORCH FRAMEWORK.
+                        </p>
+                        <ul class="ml-4 list-disc list-inside space-y-3 text-sm">
+                            <li><strong class="text-default">Focus:</strong> END-TO-END MODEL DEVELOPMENT & GPU ACCELERATION.</li>
+                            <li><strong class="text-default">Scope:</strong> CNN, RNN, TRANSFORMERS, AND OPTIMIZATION.</li>
+                            <li><strong class="text-default">Length:</strong> 300+ PAGES OF CODE & THEORY.</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <!-- Table of Contents Section -->
+                <section id="toc" class="p-2 sm:p-0">
+                    <h2 class="text-3xl sm:text-4xl font-title font-extrabold tracking-widest text-default section-heading">TABLE OF CONTENTS</h2>
+                    
+                    <div class="content-box font-mono space-y-8">
+
+                        <!-- PART I -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 pt-2 tracking-wider text-default border-b border-default pb-1">PART I — FOUNDATIONS</h3>
+                            <ul class="space-y-3 ml-2 text-sm sm:text-base">
+                                <li class="mt-4">
+                                    <a href="#chapter-1" class="transition duration-150 text-default">
+                                        <strong>1. INTRODUCTION TO DEEP LEARNING & PYTORCH</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-1-1" class="transition duration-150">1.1. History and landscape of deep learning</a></li>
+                                        <li><a href="#chapter-1-2" class="transition duration-150">1.2. Why PyTorch? design philosophy and ecosystem</a></li>
+                                        <li><a href="#chapter-1-3" class="transition duration-150">1.3. Overview of common architectures and tasks</a></li>
+                                        <li><a href="#chapter-1-4" class="transition duration-150">1.4. Reproducible research and experiment tracking</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-2" class="transition duration-150 text-default">
+                                        <strong>2. MATHEMATICAL AND STATISTICAL PRELIMINARIES</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-2-1" class="transition duration-150">2.1. Linear algebra refresher (vectors, matrices, tensors)</a></li>
+                                        <li><a href="#chapter-2-2" class="transition duration-150">2.2. Multivariable calculus for gradients and optimisation</a></li>
+                                        <li><a href="#chapter-2-3" class="transition duration-150">2.3. Probability, expectations and loss interpretation</a></li>
+                                        <li><a href="#chapter-2-4" class="transition duration-150">2.4. Information theory essentials (entropy, KL divergence)</a></li>
+                                        <li><a href="#chapter-2-5" class="transition duration-150">2.5. Numerical stability and conditioning</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-3" class="transition duration-150 text-default">
+                                        <strong>3. PYTORCH CORE: TENSORS, AUTOGRAD, AND COMPUTATIONAL GRAPHS</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-3-1" class="transition duration-150">3.1. The torch.Tensor object and memory semantics</a></li>
+                                        <li><a href="#chapter-3-2" class="transition duration-150">3.2. Broadcasting, indexing, advanced slicing</a></li>
+                                        <li><a href="#chapter-3-3" class="transition duration-150">3.3. Autograd: dynamic graphs, requires\_grad, grad\_fn</a></li>
+                                        <li><a href="#chapter-3-4" class="transition duration-150">3.4. Custom autograd Functions and manual gradients</a></li>
+                                        <li><a href="#chapter-3-5" class="transition duration-150">3.5. Performance considerations (in-place ops, memory pinning)</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- PART II -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 pt-2 tracking-wider text-default border-b border-default pb-1">PART II — BUILDING BLOCKS</h3>
+                            <ul class="space-y-3 ml-2 text-sm sm:text-base">
+                                <li class="mt-4">
+                                    <a href="#chapter-4" class="transition duration-150 text-default">
+                                        <strong>4. MODULES, LAYERS, AND MODEL COMPOSITION</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-4-1" class="transition duration-150">4.1. nn.Module design and best practices</a></li>
+                                        <li><a href="#chapter-4-2" class="transition duration-150">4.2. Implementing common layers (linear, conv, batchnorm, embedding)</a></li>
+                                        <li><a href="#chapter-4-3" class="transition duration-150">4.3. Parameter management, weight initialization, and constraints</a></li>
+                                        <li><a href="#chapter-4-4" class="transition duration-150">4.4. Creating reusable blocks and functional API</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-5" class="transition duration-150 text-default">
+                                        <strong>5. LOSSES, METRICS AND TRAINING PIPELINES</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-5-1" class="transition duration-150">5.1. Common loss functions (MSE, BCE, Cross-Entropy, CTC, Triplet)</a></li>
+                                        <li><a href="#chapter-5-2" class="transition duration-150">5.2. Metric design and pitfalls (accuracy, precision/recall, AUC)</a></li>
+                                        <li><a href="#chapter-5-3" class="transition duration-150">5.3. Data pipelines: Dataset, DataLoader, transforms, and augmentation</a></li>
+                                        <li><a href="#chapter-5-4" class="transition duration-150">5.4. Batching, padding, and collate functions</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-6" class="transition duration-150 text-default">
+                                        <strong>6. OPTIMIZATION ALGORITHMS & PRACTICAL TIPS</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-6-1" class="transition duration-150">6.1. SGD, momentum, Nesterov, and adaptive methods (Adam, RMSProp)</a></li>
+                                        <li><a href="#chapter-6-2" class="transition duration-150">6.2. Learning rate schedules, warmup, cyclical LR</a></li>
+                                        <li><a href="#chapter-6-3" class="transition duration-150">6.3. Second-order methods and approximations (LBFGS, K-FAC overview)</a></li>
+                                        <li><a href="#chapter-6-4" class="transition duration-150">6.4. Gradient clipping, gradient noise, and optimization diagnostics</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- PART III -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 pt-2 tracking-wider text-default border-b border-default pb-1">PART III — ARCHITECTURES & CASE STUDIES</h3>
+                            <ul class="space-y-3 ml-2 text-sm sm:text-base">
+                                <li class="mt-4">
+                                    <a href="#chapter-7" class="transition duration-150 text-default">
+                                        <strong>7. CONVOLUTIONAL NEURAL NETWORKS (CNNS)</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-7-1" class="transition duration-150">7.1. Convolution arithmetic and receptive fields</a></li>
+                                        <li><a href="#chapter-7-2" class="transition duration-150">7.2. Architectures: LeNet $\to$ VGG $\to$ ResNet $\to$ EfficientNet</a></li>
+                                        <li><a href="#chapter-7-3" class="transition duration-150">7.3. Transfer learning and fine-tuning strategies</a></li>
+                                        <li><a href="#chapter-7-4" class="transition duration-150">7.4. Advanced conv modules: dilations, depthwise separable convs, deformable convs</a></li>
+                                        <li><a href="#chapter-7-5" class="transition duration-150">7.5. Case study: image classification pipeline</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-8" class="transition duration-150 text-default">
+                                        <strong>8. SEQUENCE MODELS: RNNS, LSTMS, AND GRUS</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-8-1" class="transition duration-150">8.1. Vanishing/exploding gradients and gated RNNs</a></li>
+                                        <li><a href="#chapter-8-2" class="transition duration-150">8.2. Bidirectional and stacked RNNs</a></li>
+                                        <li><a href="#chapter-8-3" class="transition duration-150">8.3. Sequence-to-sequence with attention</a></li>
+                                        <li><a href="#chapter-8-4" class="transition duration-150">8.4. Case study: machine translation baseline</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-9" class="transition duration-150 text-default">
+                                        <strong>9. ATTENTION & TRANSFORMERS</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-9-1" class="transition duration-150">9.1. Attention mechanism intuition and math</a></li>
+                                        <li><a href="#chapter-9-2" class="transition duration-150">9.2. Transformer architecture (encoder, decoder, multi-head attention)</a></li>
+                                        <li><a href="#chapter-9-3" class="transition duration-150">9.3. Pretraining paradigms: BERT, GPT, and variants</a></li>
+                                        <li><a href="#chapter-9-4" class="transition duration-150">9.4. Efficient transformers, sparse attention, and scaling laws</a></li>
+                                        <li><a href="#chapter-9-5" class="transition duration-150">9.5. Case study: fine-tuning transformer for classification</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-10" class="transition duration-150 text-default">
+                                        <strong>10. GENERATIVE MODELS</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-10-1" class="transition duration-150">10.1. Probabilistic formulations: VAEs and latent-variable models</a></li>
+                                        <li><a href="#chapter-10-2" class="transition duration-150">10.2. Generative Adversarial Networks (GANs): theory and stabilization tricks</a></li>
+                                        <li><a href="#chapter-10-3" class="transition duration-150">10.3. Diffusion models and score-based generative modeling</a></li>
+                                        <li><a href="#chapter-10-4" class="transition duration-150">10.4. Evaluation: FID, IS, and perceptual metrics</a></li>
+                                        <li><a href="#chapter-10-5" class="transition duration-150">10.5. Case study: image generation workflow</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- PART IV -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 pt-2 tracking-wider text-default border-b border-default pb-1">PART IV — ROBUSTNESS, INTERPRETABILITY & RESEARCH METHODS</h3>
+                            <ul class="space-y-3 ml-2 text-sm sm:text-base">
+                                <li class="mt-4">
+                                    <a href="#chapter-11" class="transition duration-150 text-default">
+                                        <strong>11. REGULARIZATION, GENERALIZATION & UNCERTAINTY</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-11-1" class="transition duration-150">11.1. Regularization methods: weight decay, dropout, stochastic depth</a></li>
+                                        <li><a href="#chapter-11-2" class="transition duration-150">11.2. Calibration and Bayesian approximations (MC dropout, ensembling)</a></li>
+                                        <li><a href="#chapter-11-3" class="transition duration-150">11.3. Out-of-distribution detection and robustness to distribution shift</a></li>
+                                        <li><a href="#chapter-11-4" class="transition duration-150">11.4. Statistical hypothesis testing for ML experiments</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-12" class="transition duration-150 text-default">
+                                        <strong>12. MODEL INTERPRETABILITY AND EXPLAINABILITY</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-12-1" class="transition duration-150">12.1. Feature attribution: gradients, Integrated Gradients, SHAP</a></li>
+                                        <li><a href="#chapter-12-2" class="transition duration-150">12.2. Representation analysis (CCA, SVCCA, probing)</a></li>
+                                        <li><a href="#chapter-12-3" class="transition duration-150">12.3. Saliency maps, concept activation vectors, counterfactuals</a></li>
+                                        <li><a href="#chapter-12-4" class="transition duration-150">12.4. Limitations and best practices for interpretation</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-13" class="transition duration-150 text-default">
+                                        <strong>13. DEBUGGING AND PROFILING DEEP MODELS</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-13-1" class="transition duration-150">13.1. Unit testing models and deterministic debugging</a></li>
+                                        <li><a href="#chapter-13-2" class="transition duration-150">13.2. Performance profiling (CPU/GPU), bottleneck identification</a></li>
+                                        <li><a href="#chapter-13-3" class="transition duration-150">13.3. Mixed precision, AMP, and memory optimization</a></li>
+                                        <li><a href="#chapter-13-4" class="transition duration-150">13.4. Visualization tools and logging (TensorBoard, Weights & Biases)</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- PART V -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 pt-2 tracking-wider text-default border-b border-default pb-1">PART V — SCALING, PRODUCTION & ADVANCED TOPICS</h3>
+                            <ul class="space-y-3 ml-2 text-sm sm:text-base">
+                                <li class="mt-4">
+                                    <a href="#chapter-14" class="transition duration-150 text-default">
+                                        <strong>14. DISTRIBUTED TRAINING AND PARALLELISM</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-14-1" class="transition duration-150">14.1. Data parallelism vs model parallelism fundamentals</a></li>
+                                        <li><a href="#chapter-14-2" class="transition duration-150">14.2. torch.distributed, RPC and collective operations</a></li>
+                                        <li><a href="#chapter-14-3" class="transition duration-150">14.3. Gradient accumulation, synchronization and communication-computation overlap</a></li>
+                                        <li><a href="#chapter-14-4" class="transition duration-150">14.4. Practical clusters, fault tolerance, and scaling case studies</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-15" class="transition duration-150 text-default">
+                                        <strong>15. LOW-LEVEL ACCELERATION: CUDA EXTENSIONS & JIT</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-15-1" class="transition duration-150">15.1. PyTorch JIT (TorchScript) for performance and deployment</a></li>
+                                        <li><a href="#chapter-15-2" class="transition duration-150">15.2. Writing custom CUDA kernels and torch.autograd.Function extensions</a></li>
+                                        <li><a href="#chapter-15-3" class="transition duration-150">15.3. XLA and other backends overview</a></li>
+                                        <li><a href="#chapter-15-4" class="transition duration-150">15.4. Profiling GPU kernels and optimizing memory footprint</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-16" class="transition duration-150 text-default">
+                                        <strong>16. MODEL COMPRESSION, QUANTIZATION & EDGE DEPLOYMENT</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-16-1" class="transition duration-150">16.1. Pruning strategies and structured sparsity</a></li>
+                                        <li><a href="#chapter-16-2" class="transition duration-150">16.2. Post-training and quantization-aware training</a></li>
+                                        <li><a href="#chapter-16-3" class="transition duration-150">16.3. ONNX, TorchScript, and mobile runtimes (Android/iOS)</a></li>
+                                        <li><a href="#chapter-16-4" class="transition duration-150">16.4. Case study: deploying a quantized model to an edge device</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-17" class="transition duration-150 text-default">
+                                        <strong>17. MLOPS, REPRODUCIBILITY & PRODUCTIONIZATION</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-17-1" class="transition duration-150">17.1. Experiment tracking, CI/CD for models, and data versioning</a></li>
+                                        <li><a href="#chapter-17-2" class="transition duration-150">17.2. Serving solutions: REST, gRPC, TorchServe, and KFServing</a></li>
+                                        <li><a href="#chapter-17-3" class="transition duration-150">17.3. Monitoring, drift detection, and model lifecycle management</a></li>
+                                        <li><a href="#chapter-17-4" class="transition duration-150">17.4. Privacy, compliance, and secure model serving</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- PART VI -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 pt-2 tracking-wider text-default border-b border-default pb-1">PART VI — RESEARCH, ETHICS & FUTURE DIRECTIONS</h3>
+                            <ul class="space-y-3 ml-2 text-sm sm:text-base">
+                                <li class="mt-4">
+                                    <a href="#chapter-18" class="transition duration-150 text-default">
+                                        <strong>18. REPRODUCIBLE RESEARCH WITH PYTORCH</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-18-1" class="transition duration-150">18.1. Best practices for notebooks, scripts, seeds, and datasets</a></li>
+                                        <li><a href="#chapter-18-2" class="transition duration-150">18.2. Publishing code and model checkpoints</a></li>
+                                        <li><a href="#chapter-18-3" class="transition duration-150">18.3. Reproducing results from literature: protocols and pitfalls</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-19" class="transition duration-150 text-default">
+                                        <strong>19. ETHICS, FAIRNESS, AND SOCIETAL IMPACTS</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-19-1" class="transition duration-150">19.1. Sources of bias and fairness metrics</a></li>
+                                        <li><a href="#chapter-19-2" class="transition duration-150">19.2. Responsible dataset collection and annotation</a></li>
+                                        <li><a href="#chapter-19-3" class="transition duration-150">19.3. Explainability for accountability and regulation</a></li>
+                                        <li><a href="#chapter-19-4" class="transition duration-150">19.4. Environmental costs and energy-efficient training</a></li>
+                                    </ul>
+                                </li>
+                                <li class="pt-2">
+                                    <a href="#chapter-20" class="transition duration-150 text-default">
+                                        <strong>20. EMERGING TRENDS AND ADVANCED RESEARCH TOPICS</strong>
+                                    </a>
+                                    <ul class="ml-6 mt-1 text-xs opacity-80 space-y-0.5">
+                                        <li><a href="#chapter-20-1" class="transition duration-150">20.1. Foundation models, scaling laws, and self-supervision</a></li>
+                                        <li><a href="#chapter-20-2" class="transition duration-150">20.2. Neural architecture search and automated ML</a></li>
+                                        <li><a href="#chapter-20-3" class="transition duration-150">20.3. Multimodal models and cross-domain learning</a></li>
+                                        <li><a href="#chapter-20-4" class="transition duration-150">20.4. Open problems and research directions</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="mt-6 text-center text-xs text-default">
+                        COMPREHENSIVE 6-PART CURRICULUM: FROM FOUNDATIONS TO PRODUCTION MLOPS.
+                    </p>
+                </section>
+            </div>
+
+        </div> <!-- END MAIN TWO-COLUMN LAYOUT -->
+
+        <!-- Horizontal Rule Separator -->
+        <hr class="my-10 border-t-2 border-default">
+
+        <!-- Footer -->
+        <footer class="text-center py-6 text-xs text-default">
+            <p>&copy; 2025 PRACTICAL DEEP LEARNING WITH PYTORCH</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- THEME TOGGLE LOGIC ---
+        function setupTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            
+            if (savedTheme) {
+                document.body.setAttribute('data-theme', savedTheme);
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark'); 
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        window.onload = setupTheme;
+    </script>
+</body>
+</html>
